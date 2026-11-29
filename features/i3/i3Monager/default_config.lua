@@ -4,11 +4,11 @@ local mons = ctx.final_mons
 local function configure(i)
   local mon = mons[i]
   if i == 1 then
-    os.sh.xrandr("--output", mon, "--primary", "--preferred")
+    print(os.sh.xrandr("--output", mon, "--primary", "--preferred"))
   else
     local side = i % 2 == 0 and "--left-of" or "--right-of"
     local target = mons[math.floor(i / 2)]
-    os.sh.xrandr("--output", mon, side, target, "--preferred")
+    print(os.sh.xrandr("--output", mon, side, target, "--preferred"))
   end
 end
 

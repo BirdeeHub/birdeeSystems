@@ -103,7 +103,7 @@ while true do
   local initial_mons = getMonitors()
   -- get xrandr to detect the new monitors
   if ipccmd == "i3-msg" then
-    os.sh.xrandr "--auto"
+    print(os.sh.xrandr "--auto")
   end
   -- get final active mons
   local final_mons = getMonitors()
