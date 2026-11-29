@@ -103,7 +103,7 @@
         inspect
         (overridename "tomlua" "luajit-tomlua")
         (overridename "osenv" "luajit-osenv")
-        (overridename "shelua" "sheluajit")
+        (overridename "shelly" "luajit-shelly")
       ]);
       config.runtimePkgs = [ config.tmux.wrapper ];
       config.runShell = [

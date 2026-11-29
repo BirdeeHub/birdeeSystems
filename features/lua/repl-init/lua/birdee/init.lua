@@ -35,11 +35,7 @@ function M.openLibs()
 			return { n = select("#", ...), ... }
 		end
 	end
-	_G.sh = require(MP:relpath("shelua")).add_all_reprs(require("sh")({
-		proper_pipes = true,
-		escape_args = true,
-		shell = "posix_plus",
-	}))
+	_G.sh = require("shelly").sh()
 	os.env = require("osenv")
 	_G.uv = require("luv")
 	package.add_dir = function(dir, ty)

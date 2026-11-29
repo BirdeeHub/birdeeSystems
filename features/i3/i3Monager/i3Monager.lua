@@ -1,5 +1,5 @@
 os.env = require "osenv"
-os.sh = require "sh"
+os.sh = require("shelly").sh()
 os.lfs = require "lfs"
 local cjson = require "cjson.safe"
 -- local inspect = require "inspect"

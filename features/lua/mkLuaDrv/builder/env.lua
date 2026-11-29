@@ -48,7 +48,7 @@ return setmetatable({}, {
 				uv.os_setenv(key, tostring(v))
 				t2[key] = true
 			end
-			for k, _ in pairs(uv.os_environ()) do
+			for k, _ in pairs(uv.os_environ() or {}) do
 				if not t2[k] then
 					uv.os_unsetenv(k)
 				end

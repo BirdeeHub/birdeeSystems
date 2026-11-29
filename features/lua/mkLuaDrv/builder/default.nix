@@ -1,7 +1,6 @@
 {
   lua,
-  shelua ? null, # needed for now because shelua is not in nixpkgs
-  std_deps ? (lp: [ shelua lp.inspect lp.luv lp.cjson ]) lua.pkgs,
+  std_deps ? (lp: [ lp.inspect lp.luv lp.cjson ]) lua.pkgs,
 }: derivation (let
   topath = list: let
     l = map (v: v.passthru.luaModule.pkgs.getLuaPath v) list;

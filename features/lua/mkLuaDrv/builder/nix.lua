@@ -62,9 +62,15 @@ function os.readable(filename)
 	end
 	return false
 end
+string.escapeShellArg = function(s)
+	local str = tostring(s)
+	if str:match("^[%w]+-[%w]+$") or str:match("^[%w,._+:@%%/-]+$") == nil then
+		return string.format("'%s'", str:gsub("'", "'\\''"))
+	else
+		return str
+	end
+end
 
-_G.sh = require("sh")
-string.escapeShellArg = getmetatable(_G.sh).repr.posix.escape
 local cjson = require("cjson")
 return function(stdpath)
 	do

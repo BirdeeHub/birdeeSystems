@@ -17,7 +17,7 @@
     lua-osenv = inputs.osenv.overlays.default;
     fn_finder = inputs.fn_finder.overlays.default;
     mkLuaDrv = {
-      data = inputs.shelua.overlays.default;
+      data = inputs.shelly.overlays.default;
       order = [ "data" "lua" ];
       lua = lself: lprev: {
         mkLuaDrv = lself.callPackage ./mkLuaDrv { inherit (util.wlib) makeCustomizable; };
@@ -121,7 +121,7 @@
           (wlib.makeCustomizable "withPackages" { mergeArgs = og: new: lp: og lp ++ new lp; } package.withPackages (
             lp: with lp; [
               luv
-              shelua
+              shelly
               tomlua
               osenv
               cjson

@@ -122,7 +122,7 @@
         "plugins-nvim-luaref": "plugins-nvim-luaref",
         "plugins-opencode-nvim": "plugins-opencode-nvim",
         "plugins-rustaceanvim": "plugins-rustaceanvim",
-        "plugins-shelua": "plugins-shelua",
+        "plugins-shelly": "plugins-shelly",
         "plugins-snacks-nvim": "plugins-snacks-nvim",
         "plugins-tmux-navigate": "plugins-tmux-navigate",
         "plugins-visual-whitespace": "plugins-visual-whitespace",
@@ -136,11 +136,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795382645,
-        "narHash": "sha256-SYk7ZcUcck5mPJHm17SEahRAROi5Q+40C8PdDWV69Mg=",
+        "lastModified": 1795981443,
+        "narHash": "sha256-ipSOSDhzHcKnIQeC6SfOsupaz9HtmN3CzgDPMtPgLao=",
         "owner": "BirdeeHub",
         "repo": "birdeevim",
-        "rev": "8e857cde2676e0c355dc3e79e926ff41f4a3140d",
+        "rev": "1170683c9014b84f95436b7e76a83056cf3fc0ec",
         "type": "github"
       },
       "original": {
@@ -1451,19 +1451,19 @@
         "type": "github"
       }
     },
-    "plugins-shelua": {
+    "plugins-shelly": {
       "flake": false,
       "locked": {
-        "lastModified": 1794670504,
-        "narHash": "sha256-+uAzML1HYDRB0O2KKmDfnXQcDAoQN/FplbXZOSgkQ/c=",
+        "lastModified": 1795976193,
+        "narHash": "sha256-qIlsVIh5dIEnG91/PYFuqr8sDzk7CRcjFpxMFuupXFM=",
         "owner": "BirdeeHub",
-        "repo": "shelua",
-        "rev": "a12b646d77835ee0feb38007c9c68351dee53297",
+        "repo": "shelly",
+        "rev": "a7debf317fa75721b6b8e8a58fe80b4c6875e6c6",
         "type": "github"
       },
       "original": {
         "owner": "BirdeeHub",
-        "repo": "shelua",
+        "repo": "shelly",
         "type": "github"
       }
     },
@@ -1635,7 +1635,7 @@
         "osenv": "osenv",
         "pyproject-build-systems": "pyproject-build-systems",
         "pyproject-nix": "pyproject-nix",
-        "shelua": "shelua",
+        "shelly": "shelly",
         "somewm": "somewm",
         "templ": "templ",
         "term-xplr": "term-xplr",
@@ -1681,23 +1681,23 @@
         "type": "github"
       }
     },
-    "shelua": {
+    "shelly": {
       "inputs": {
         "nixpkgs": [
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1794670504,
-        "narHash": "sha256-+uAzML1HYDRB0O2KKmDfnXQcDAoQN/FplbXZOSgkQ/c=",
+        "lastModified": 1795976193,
+        "narHash": "sha256-qIlsVIh5dIEnG91/PYFuqr8sDzk7CRcjFpxMFuupXFM=",
         "owner": "BirdeeHub",
-        "repo": "shelua",
-        "rev": "a12b646d77835ee0feb38007c9c68351dee53297",
+        "repo": "shelly",
+        "rev": "a7debf317fa75721b6b8e8a58fe80b4c6875e6c6",
         "type": "github"
       },
       "original": {
         "owner": "BirdeeHub",
-        "repo": "shelua",
+        "repo": "shelly",
         "type": "github"
       }
     },
@@ -1899,11 +1899,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795379121,
-        "narHash": "sha256-ozYI9QzZHThJ6gek0zw3U7VWtbij7GWMoIyKeVUHB04=",
+        "lastModified": 1795944429,
+        "narHash": "sha256-99m27qaukQ/o9YZfuINO74MfK3lFk3+HesgvYATZeZI=",
         "owner": "nix-community",
         "repo": "nix-wrapper-modules",
-        "rev": "c35c43d2e5be66fe1172a1772fe81d1fa0a6ac96",
+        "rev": "58ec472d2543308372934a74323efc0b5546922b",
         "type": "github"
       },
       "original": {

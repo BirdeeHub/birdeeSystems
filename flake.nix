@@ -48,9 +48,9 @@
     minesweeper.inputs.nixpkgs.follows = "nixpkgs";
     maximizer.url = "github:BirdeeHub/maximizer";
     maximizer.inputs.nixpkgs.follows = "nixpkgs";
-    # shelua.url = "git+file:/home/birdee/Projects/shelua";
-    shelua.url = "github:BirdeeHub/shelua";
-    shelua.inputs.nixpkgs.follows = "nixpkgs";
+    # shelly.url = "git+file:/home/birdee/Projects/shelly";
+    shelly.url = "github:BirdeeHub/shelly";
+    shelly.inputs.nixpkgs.follows = "nixpkgs";
     # osenv.url = "git+file:/home/birdee/Projects/lua-osenv";
     osenv.url = "github:BirdeeHub/lua-osenv";
     osenv.inputs.nixpkgs.follows = "nixpkgs";

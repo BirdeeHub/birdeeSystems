@@ -3,7 +3,7 @@
   , lib
   , stdenv
   , lua ? pkgs.lua5_2
-  , extraLuaPackages ? (lpkgs: with lpkgs; [ luafilesystem cjson osenv shelua inspect ])
+  , extraLuaPackages ? (lpkgs: with lpkgs; [ luafilesystem cjson osenv shelly inspect ])
   , toPass ? {}
   , ...
 }: stdenv.mkDerivation {

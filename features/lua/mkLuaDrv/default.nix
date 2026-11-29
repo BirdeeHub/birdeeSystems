@@ -2,7 +2,6 @@
   lib,
   stdenv ? lua.stdenv or (throw "use callPackage or pass { lib, lua, stdenv ? lua.stdenv, ... }"),
   lua,
-  shelua, # needed for now because shelua is not in nixpkgs
   makeCustomizable,
   ...
 }: drvAttrs: let
@@ -76,7 +75,7 @@
 
 in lib.fix (final: let
   args = if lib.isFunction drvAttrs then drvAttrs final else drvAttrs;
-  lua-stdenv = import ./builder { lua = final.LUA or lua; inherit shelua; };
+  lua-stdenv = import ./builder { lua = final.LUA or lua; };
   mkdrv = fargs:
     derivation (let
       res = removeAttrs fargs [ "passthru" "meta" ];
