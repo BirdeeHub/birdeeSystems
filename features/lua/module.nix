@@ -137,10 +137,10 @@
               fn_finder
               repl-init
               embed
-              croissant
-
+              lua-term
               luarepl
               linenoise
+              croissant
             ]
           )).withPackages config.withPackages;
       }

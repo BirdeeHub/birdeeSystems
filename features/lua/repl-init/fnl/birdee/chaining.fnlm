@@ -1,4 +1,8 @@
 ;; fennel-ls: macro-file
+
+; (-|> "hi there" (:upper) (:sub 3 8) (:reverse))
+; is equal to
+; (-> "hi there" (: :upper) (: :sub 3 8) (: :reverse))
 (fn -|> [val ...]
   "Lua index method chain val(\"a\"):val2(\"b\"):val3(\"c\")
 Like -> except it inserts the method as well.

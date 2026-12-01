@@ -1,10 +1,11 @@
-local inspect = require("inspect")
+-- lua-repl plugin
 function override:displayresults(result)
     for _, v in ipairs(result) do
-        if type((getmetatable(v) or {}).__tostring) == "function" or (type(v) == "table" and v.__input) then
+        local t = type(v)
+        if type((debug.getmetatable(v) or {}).__tostring) == "function" then
             io.stdout:write(tostring(v) .. "\n")
         else
-            io.stdout:write(inspect(v) .. "\n")
+            io.stdout:write((_G.repl_inspect or require('inspect'))(v) .. "\n")
         end
     end
 end
