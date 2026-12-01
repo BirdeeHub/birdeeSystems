@@ -113,6 +113,7 @@
       mirror = false;
       wrapperImplementation = "binary";
     };
+    config.drv.meta.mainProgram = "lua-repl";
     config.overrides = [
       {
         name = "SetupWithPackages";
