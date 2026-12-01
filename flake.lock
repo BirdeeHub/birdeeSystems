@@ -136,11 +136,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796086213,
-        "narHash": "sha256-XTsDcYk0jqCD35cBFXCtNoEfGiP53LfJeltz55iycpk=",
+        "lastModified": 1796094234,
+        "narHash": "sha256-5AZY1arlutW5t42SdxnCmwN+ZnPmJfJltZQk0aPfwik=",
         "owner": "BirdeeHub",
         "repo": "birdeevim",
-        "rev": "069b5681ce3a25456be13bf2e16de160d5c5b356",
+        "rev": "d3101032b31c889e9ad82b3fff6aefc574487889",
         "type": "github"
       },
       "original": {
@@ -486,11 +486,11 @@
         "pre-commit-hooks": "pre-commit-hooks"
       },
       "locked": {
-        "lastModified": 1796085599,
-        "narHash": "sha256-LsMmoDuASDc1OrAKIGWPaMqJgmzYt816xVDVzrK5L0Q=",
+        "lastModified": 1796094125,
+        "narHash": "sha256-lqGqScjF11lzzQf1qD7vtracyzjemS6V0A8Z4Sadv4g=",
         "owner": "BirdeeHub",
         "repo": "fn_finder",
-        "rev": "f872f81980fc7b75a1a7c0e6c6285423f7056048",
+        "rev": "9a2f75d100a88cef7fc03bdec8ab6e868eb3866e",
         "type": "github"
       },
       "original": {
@@ -1342,11 +1342,11 @@
     "plugins-fn_finder": {
       "flake": false,
       "locked": {
-        "lastModified": 1796085599,
-        "narHash": "sha256-LsMmoDuASDc1OrAKIGWPaMqJgmzYt816xVDVzrK5L0Q=",
+        "lastModified": 1796094125,
+        "narHash": "sha256-lqGqScjF11lzzQf1qD7vtracyzjemS6V0A8Z4Sadv4g=",
         "owner": "BirdeeHub",
         "repo": "fn_finder",
-        "rev": "f872f81980fc7b75a1a7c0e6c6285423f7056048",
+        "rev": "9a2f75d100a88cef7fc03bdec8ab6e868eb3866e",
         "type": "github"
       },
       "original": {

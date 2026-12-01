@@ -120,6 +120,7 @@ function M.openLibs()
 				return searchModule(name, fp)
 			end,
 		},
+		cache_opts = { cache_dir = "/tmp/fn_finder_cache_fnl" },
 		-- hack: a unique value (will be hashed into bytecode cache for extra invalidation safety)
 		nixHash = nixInfo(nil, "nixOutPath"),
 	})
