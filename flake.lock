@@ -136,11 +136,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796094234,
-        "narHash": "sha256-5AZY1arlutW5t42SdxnCmwN+ZnPmJfJltZQk0aPfwik=",
+        "lastModified": 1796393817,
+        "narHash": "sha256-Sj0wfcDewmaMHvCKKyEpji8SkOsDMx0oxzkeZf9kfHw=",
         "owner": "BirdeeHub",
         "repo": "birdeevim",
-        "rev": "d3101032b31c889e9ad82b3fff6aefc574487889",
+        "rev": "2b1e14ddb691654fa0e208a08fa11b996e4384f4",
         "type": "github"
       },
       "original": {
@@ -1454,11 +1454,11 @@
     "plugins-shelly": {
       "flake": false,
       "locked": {
-        "lastModified": 1795976193,
-        "narHash": "sha256-qIlsVIh5dIEnG91/PYFuqr8sDzk7CRcjFpxMFuupXFM=",
+        "lastModified": 1796343790,
+        "narHash": "sha256-DpIbuyeqUG4vF93o92Fsfn9ZNHLG0NSp3Feoyu+fgTo=",
         "owner": "BirdeeHub",
         "repo": "shelly",
-        "rev": "a7debf317fa75721b6b8e8a58fe80b4c6875e6c6",
+        "rev": "5b6ab5f33bf2018f85c1bfcec8ace0cca97d617a",
         "type": "github"
       },
       "original": {
@@ -1688,11 +1688,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795976193,
-        "narHash": "sha256-qIlsVIh5dIEnG91/PYFuqr8sDzk7CRcjFpxMFuupXFM=",
+        "lastModified": 1796343790,
+        "narHash": "sha256-DpIbuyeqUG4vF93o92Fsfn9ZNHLG0NSp3Feoyu+fgTo=",
         "owner": "BirdeeHub",
         "repo": "shelly",
-        "rev": "a7debf317fa75721b6b8e8a58fe80b4c6875e6c6",
+        "rev": "5b6ab5f33bf2018f85c1bfcec8ace0cca97d617a",
         "type": "github"
       },
       "original": {
