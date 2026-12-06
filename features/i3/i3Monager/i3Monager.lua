@@ -42,7 +42,7 @@ function table.remove_values(OG, rmv)
 end
 local function awkFourth(str)
 	local mons = {}
-	for line in str:gmatch("[^\n]+") do
+	for line in tostring(str):gmatch("[^\n]+") do
 		local mon = line:match("^%s*%S+%s+%S+%s+%S+%s+(%S+)")
 		if mon then
 			table.insert(mons, mon)
@@ -53,7 +53,7 @@ end
 
 local function getMonitors()
 	if ipccmd == "i3-msg" then
-		return awkFourth(tostring(os.sh.xrandr("--listmonitors")))
+		return awkFourth(os.sh.xrandr("--listmonitors"))
 	else
 		-- TODO: check that this branch works
 		local str = tostring(os.sh.swaymsg("-rt", "get_outputs"))
