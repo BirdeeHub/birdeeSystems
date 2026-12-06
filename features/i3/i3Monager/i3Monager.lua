@@ -1,206 +1,212 @@
-os.env = require "osenv"
+os.env = require("osenv")
 os.sh = require("shelly").sh()
-os.lfs = require "lfs"
-local cjson = require "cjson.safe"
+os.lfs = require("lfs")
+local cjson = require("cjson.safe")
 -- local inspect = require "inspect"
-local watch_dir = require "filewatcher"
+local watch_dir = require("filewatcher")
+local watch_events = { watch_dir.events.IN_CLOSE_WRITE, watch_dir.events.IN_MODIFY }
 
 -- get config values and cache path
-local nixinfo = require "nixinfo"
+local nixinfo = require("nixinfo")
 os.env.PATH = nixinfo.extra_path .. ":" .. os.env.PATH
-local basecachepath = nixinfo.json_cache or ((os.getenv('XDG_CACHE_HOME') or os.getenv('HOME') .. '/.cache' or '/tmp') .. "/i3Monager/")
-local userJsonCacheDir = basecachepath .. os.getenv('USER')
-local userJsonCache = userJsonCacheDir.."/userJsonCache.json"
+local basecachepath = nixinfo.json_cache
+	or ((os.getenv("XDG_CACHE_HOME") or os.getenv("HOME") .. "/.cache" or "/tmp") .. "/i3Monager/")
+local userJsonCacheDir = basecachepath .. os.getenv("USER")
+local userJsonCache = userJsonCacheDir .. "/userJsonCache.json"
 local trigger_file_dir = nixinfo.trigger_file_dir
 local trigger_file_name = nixinfo.trigger_file_name
 
 local ipccmd = nixinfo.ipc_cmd or "i3-msg"
 
 function os.mkdir_recursive(path)
-  local current_path = "/"
-  for dir in path:gmatch("[^/\\]+") do
-    current_path = current_path .. dir .. "/"
-    os.lfs.mkdir(current_path)
-  end
+	local current_path = "/"
+	for dir in path:gmatch("[^/\\]+") do
+		current_path = current_path .. dir .. "/"
+		os.lfs.mkdir(current_path)
+	end
 end
 function table.remove_values(OG, rmv)
-  local result = {}
-  for i, value in ipairs(OG) do
-    result[i] = value
-  end
-  for _, value in ipairs(rmv) do
-    for i, v in ipairs(result) do
-      if v == value then
-        table.remove(result, i)
-        break
-      end
-    end
-  end
-  return result
+	local result = {}
+	for i, value in ipairs(OG) do
+		result[i] = value
+	end
+	for _, value in ipairs(rmv) do
+		for i, v in ipairs(result) do
+			if v == value then
+				table.remove(result, i)
+				break
+			end
+		end
+	end
+	return result
 end
 local function awkFourth(str)
-  local mons = {}
-  for line in str:gmatch("[^\n]+") do
-    local mon = line:match("^%s*%S+%s+%S+%s+%S+%s+(%S+)")
-    if mon then table.insert(mons, mon) end
-  end
-  return mons
+	local mons = {}
+	for line in str:gmatch("[^\n]+") do
+		local mon = line:match("^%s*%S+%s+%S+%s+%S+%s+(%S+)")
+		if mon then
+			table.insert(mons, mon)
+		end
+	end
+	return mons
 end
 
 local function getMonitors()
-  if ipccmd == "i3-msg" then
-    return awkFourth(tostring(os.sh.xrandr "--listmonitors"))
-  else
-    -- TODO: check that this branch works
-    local str = tostring(os.sh.swaymsg("-rt", "get_outputs"))
-    local outputs = assert(cjson.decode(str))
-    local mons = {}
-    for _, output in ipairs(outputs) do
-      if output.active then
-        mons[#mons + 1] = output.name
-      end
-    end
-    return mons
-  end
+	if ipccmd == "i3-msg" then
+		return awkFourth(tostring(os.sh.xrandr("--listmonitors")))
+	else
+		-- TODO: check that this branch works
+		local str = tostring(os.sh.swaymsg("-rt", "get_outputs"))
+		local outputs = assert(cjson.decode(str))
+		local mons = {}
+		for _, output in ipairs(outputs) do
+			if output.active then
+				mons[#mons + 1] = output.name
+			end
+		end
+		return mons
+	end
 end
 
 local function getWorkspaces()
-  local i3msgOut = tostring(os.sh[ipccmd]("-t", "get_workspaces"))
-  local i3wkspcInfo, err = cjson.decode(i3msgOut)
-  if i3wkspcInfo ~= nil then
-    return i3wkspcInfo
-  end
-  error("failed to get workspaces: " .. tostring(err) .. "\n")
+	local i3msgOut = tostring(os.sh[ipccmd]("-t", "get_workspaces"))
+	local i3wkspcInfo, err = cjson.decode(i3msgOut)
+	if i3wkspcInfo ~= nil then
+		return i3wkspcInfo
+	end
+	error("failed to get workspaces: " .. tostring(err) .. "\n")
 end
 
 os.mkdir_recursive(trigger_file_dir)
-local watcher = watch_dir(trigger_file_dir)
+local watcher = watch_dir(trigger_file_dir, watch_events)
 
 local isBoot = true
 while true do
-  local byMon = {}
-  if not isBoot then
-    -- TODO: I think sway might need you to do this in a different place?
-    -- And we might be able to subscribe to swaymsg to trigger us here instead of relying on an external one with a trigger file?
-    -- But we need to read initial workspaces before they are changed, but not forever before, like, right before
-    -- this script might actually not be able to work for both, or need major changes.
-    io.stdout:write("waiting for trigger file to be written to...\n")
-    io.stdout:flush()
-    if not pcall(watcher.wait, watcher, trigger_file_name) then
-      break
-    end
-    -- get initial i3 info (on boot, i3 probably isnt even started yet, so we don't run it)
-    local i3wkspcInfo = getWorkspaces()
-    for _, v in ipairs(i3wkspcInfo) do
-      if byMon[v.output] == nil then
-        byMon[v.output] = { v.num }
-      else
-        table.insert(byMon[v.output], v.num)
-      end
-    end
-  end
-  -- get initial active mons
-  local initial_mons = getMonitors()
-  -- get xrandr to detect the new monitors
-  if ipccmd == "i3-msg" then
-    print(os.sh.xrandr "--auto")
-  end
-  -- get final active mons
-  local final_mons = getMonitors()
+	local byMon = {}
+	if not isBoot then
+		-- TODO: I think sway might need you to do this in a different place?
+		-- And we might be able to subscribe to swaymsg to trigger us here instead of relying on an external one with a trigger file?
+		-- But we need to read initial workspaces before they are changed, but not forever before, like, right before
+		-- this script might actually not be able to work for both, or need major changes.
+		io.stdout:write("waiting for trigger file to be written to...\n")
+		io.stdout:flush()
+		if not pcall(watcher.wait, watcher, trigger_file_name) then
+			break
+		end
+		-- get initial i3 info (on boot, i3 probably isnt even started yet, so we don't run it)
+		local i3wkspcInfo = getWorkspaces()
+		for _, v in ipairs(i3wkspcInfo) do
+			if byMon[v.output] == nil then
+				byMon[v.output] = { v.num }
+			else
+				table.insert(byMon[v.output], v.num)
+			end
+		end
+	end
+	-- get initial active mons
+	local initial_mons = getMonitors()
+	-- get xrandr to detect the new monitors
+	if ipccmd == "i3-msg" then
+		print(os.sh.xrandr("--auto"))
+	end
+	-- get final active mons
+	local final_mons = getMonitors()
 
-  local gonemon = table.remove_values(initial_mons, final_mons)
-  local newmon = table.remove_values(final_mons, initial_mons)
+	local gonemon = table.remove_values(initial_mons, final_mons)
+	local newmon = table.remove_values(final_mons, initial_mons)
 
-  local err
-  -- process gonemons and cache
-  local newCache = {}
-  if not isBoot then
-    local rhandle = io.open(userJsonCache, "r")
-    if rhandle then
-      local cachedJson = rhandle:read("*a")
-      rhandle:close()
-      newCache, err = cjson.decode(cachedJson)
-      if err ~= nil then newCache = {} end
-    end
-    for _, mon in ipairs(gonemon) do
-      for i, v in pairs(newCache) do
-        if i ~= mon then
-          newCache[i] = table.remove_values(v, byMon[mon])
-        end
-      end
-      newCache[mon] = byMon[mon]
-    end
-    local resultJson
-    resultJson, err = cjson.encode(newCache)
-    if err == nil then
-      os.mkdir_recursive(userJsonCacheDir)
-      local whandle = io.open(userJsonCache, "w")
-      if whandle then
-          whandle:write(resultJson)
-          whandle:close()
-      end
-    end
-  end
+	local err
+	-- process gonemons and cache
+	local newCache = {}
+	if not isBoot then
+		local rhandle = io.open(userJsonCache, "r")
+		if rhandle then
+			local cachedJson = rhandle:read("*a")
+			rhandle:close()
+			newCache, err = cjson.decode(cachedJson)
+			if err ~= nil then
+				newCache = {}
+			end
+		end
+		for _, mon in ipairs(gonemon) do
+			for i, v in pairs(newCache) do
+				if i ~= mon then
+					newCache[i] = table.remove_values(v, byMon[mon])
+				end
+			end
+			newCache[mon] = byMon[mon]
+		end
+		local resultJson
+		resultJson, err = cjson.encode(newCache)
+		if err == nil then
+			os.mkdir_recursive(userJsonCacheDir)
+			local whandle = io.open(userJsonCache, "w")
+			if whandle then
+				whandle:write(resultJson)
+				whandle:close()
+			end
+		end
+	end
 
-  -- call user lua monitor config script to run xrandr or equivalent swaymsg commands
-  -- TODO: pass some functions for user to do this agnostically of window manager
-  local chunk
-  chunk, err = loadfile(nixinfo.config_script)
-  if chunk then
-    local ok
-    ok, err = pcall(chunk, {
-      boot = isBoot,
-      newmons = newmon,
-      gonemons = gonemon,
-      initial_mons = initial_mons,
-      final_mons = final_mons
-    })
-    if not ok then
-      io.stderr:write("error running monitor config script: " .. err .. "\n")
-    end
-  else
-    io.stderr:write("error loading monitor config script: " .. err .. "\n")
-  end
+	-- call user lua monitor config script to run xrandr or equivalent swaymsg commands
+	-- TODO: pass some functions for user to do this agnostically of window manager
+	local chunk
+	chunk, err = loadfile(nixinfo.config_script)
+	if chunk then
+		local ok
+		ok, err = pcall(chunk, {
+			boot = isBoot,
+			newmons = newmon,
+			gonemons = gonemon,
+			initial_mons = initial_mons,
+			final_mons = final_mons,
+		})
+		if not ok then
+			io.stderr:write("error running monitor config script: " .. err .. "\n")
+		end
+	else
+		io.stderr:write("error loading monitor config script: " .. err .. "\n")
+	end
 
-  if isBoot then
-    isBoot = false
-  else
-    -- create i3-msg or swaymsg commands to move workspaces after monitor setup script was ran
-    local workspaceCommands = {}
-    local focusedWorkspaces = {}
-    local deferredCommand = nil
-    local newi3msgOut = getWorkspaces()
-    for _, v in pairs(newi3msgOut) do
-      if v.focused == true then
-        table.insert(focusedWorkspaces, v.num)
-      end
-    end
-    local function mkWkspcCMD(wkspc, mon)
-      return ipccmd .. [[ "workspace number ]] .. wkspc .. [[, move workspace to output ]] .. mon .. [[";]]
-    end
-    for i, mon in ipairs(newmon) do
-      for j, wkspc in ipairs(newCache[mon]) do
-        if i == 1 and j == 1 then
-          for _, v in ipairs(focusedWorkspaces) do
-            if v == wkspc then
-              -- if the first workspace is focused, we will put it off until last
-              -- because you cant move a focused workspace to another output
-              deferredCommand = mkWkspcCMD(wkspc, mon)
-              break
-            else
-              table.insert(workspaceCommands, mkWkspcCMD(wkspc, mon))
-              break
-            end
-          end
-        else
-          table.insert(workspaceCommands, mkWkspcCMD(wkspc, mon))
-        end
-      end
-    end
-    table.insert(workspaceCommands, deferredCommand or "")
-    -- run all the moves last after the xrandring is completed.
-    os.execute(table.concat(workspaceCommands, " "))
-  end
+	if isBoot then
+		isBoot = false
+	else
+		-- create i3-msg or swaymsg commands to move workspaces after monitor setup script was ran
+		local workspaceCommands = {}
+		local focusedWorkspaces = {}
+		local deferredCommand = nil
+		local newi3msgOut = getWorkspaces()
+		for _, v in pairs(newi3msgOut) do
+			if v.focused == true then
+				table.insert(focusedWorkspaces, v.num)
+			end
+		end
+		local function mkWkspcCMD(wkspc, mon)
+			return ipccmd .. [[ "workspace number ]] .. wkspc .. [[, move workspace to output ]] .. mon .. [[";]]
+		end
+		for i, mon in ipairs(newmon) do
+			for j, wkspc in ipairs(newCache[mon]) do
+				if i == 1 and j == 1 then
+					for _, v in ipairs(focusedWorkspaces) do
+						if v == wkspc then
+							-- if the first workspace is focused, we will put it off until last
+							-- because you cant move a focused workspace to another output
+							deferredCommand = mkWkspcCMD(wkspc, mon)
+							break
+						else
+							table.insert(workspaceCommands, mkWkspcCMD(wkspc, mon))
+							break
+						end
+					end
+				else
+					table.insert(workspaceCommands, mkWkspcCMD(wkspc, mon))
+				end
+			end
+		end
+		table.insert(workspaceCommands, deferredCommand or "")
+		-- run all the moves last after the xrandring is completed.
+		os.execute(table.concat(workspaceCommands, " "))
+	end
 end
 
 watcher:close()

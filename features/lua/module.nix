@@ -44,6 +44,12 @@
         embed = lself.callPackage ./embed { inherit util; };
       };
     };
+    filewatcher = {
+      data = null;
+      lua = lself: lprev: {
+        filewatcher = lself.callPackage ./filewatcher { inherit util; };
+      };
+    };
     croissant = {
       data = null;
       after = [ "mkLuaDrv" ];

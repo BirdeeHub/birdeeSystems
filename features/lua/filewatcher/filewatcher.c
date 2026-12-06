@@ -13,11 +13,29 @@
 struct watcher {
     int fd;
     int wd;
+    int mask;
 };
 
 static int l_watcher_wait(lua_State *L) {
     struct watcher *w = luaL_checkudata(L, 1, WATCHER_MT_NAME);
     const char *filename = luaL_checkstring(L, 2);
+    size_t len = lua_rawlen(L, 3);
+    int mask = 0;
+    int parent_mask = w->mask;
+
+    if (lua_istable(L, 3)) {
+        for (size_t i = 1; i <= len; i++) {
+            lua_rawgeti(L, 3, i);
+            int m = (int)luaL_checkinteger(L, -1);
+            if (!(parent_mask & m)) {
+                return luaL_error(L, "asked to wait for event mask the watcher is not looking for!");
+            }
+            mask |= m;
+            lua_pop(L, 1);
+        }
+    } else {
+        mask = parent_mask;
+    }
 
     char buf[sizeof(struct inotify_event) + NAME_MAX + 1];
 
@@ -32,11 +50,12 @@ static int l_watcher_wait(lua_State *L) {
         while (offset < (size_t)n) {
             struct inotify_event *event = (struct inotify_event *)(buf + offset);
 
-            if ((event->mask & (IN_CLOSE_WRITE | IN_MODIFY))
+            if ((event->mask & mask)
                 && event->len > 0
-                && strcmp(event->name, filename) == 0
+                && memcmp(event->name, filename, event->len) == 0
             ) {
-                return 0;
+                lua_pushinteger(L, event->mask);
+                return 1;
             }
 
             offset += sizeof(struct inotify_event) + event->len;
@@ -56,12 +75,24 @@ static int l_watcher_close(lua_State *L) {
 }
 
 static int l_watch(lua_State *L) {
-    const char *directory = luaL_checkstring(L, 1);
+    const char *directory = luaL_checkstring(L, 2);
+    int mask = 0;
+    if (lua_istable(L, 3)) {
+        int len = lua_rawlen(L, 3);
+
+        for (int i = 1; i <= len; i++) {
+            lua_rawgeti(L, 3, i);
+            mask |= (int)luaL_checkinteger(L, -1);
+            lua_pop(L, 1);
+        }
+    } else {
+        mask = IN_ALL_EVENTS;
+    }
 
     int fd = inotify_init1(0);
     if (fd == -1) return luaL_error(L, "inotify_init1: %s", strerror(errno));
 
-    int wd = inotify_add_watch(fd, directory, IN_CLOSE_WRITE);
+    int wd = inotify_add_watch(fd, directory, mask);
     if (wd == -1) {
         int err = errno;
         close(fd);
@@ -71,8 +102,14 @@ static int l_watch(lua_State *L) {
     struct watcher *w = (struct watcher *)lua_newuserdata(L, sizeof(struct watcher));
     w->fd = fd;
     w->wd = wd;
+    w->mask = mask;
     luaL_setmetatable(L, WATCHER_MT_NAME);
     return 1;
+}
+
+static void set_constant(lua_State *L, const char *name, int value) {
+    lua_pushinteger(L, value);
+    lua_setfield(L, -2, name);
 }
 
 int luaopen_filewatcher(lua_State *L) {
@@ -88,6 +125,29 @@ int luaopen_filewatcher(lua_State *L) {
     lua_setfield(L, -2, "__index");
     lua_pop(L, 1);
 
+    lua_newtable(L);
+
+    lua_newtable(L);
     lua_pushcfunction(L, l_watch);
+    lua_setfield(L, -2, "__call");
+    lua_setmetatable(L, -2);
+
+    lua_newtable(L);
+    set_constant(L, "IN_ACCESS", IN_ACCESS);
+    set_constant(L, "IN_MODIFY", IN_MODIFY);
+    set_constant(L, "IN_ATTRIB", IN_ATTRIB);
+    set_constant(L, "IN_CLOSE_WRITE", IN_CLOSE_WRITE);
+    set_constant(L, "IN_CLOSE_NOWRITE", IN_CLOSE_NOWRITE);
+    set_constant(L, "IN_CLOSE", IN_CLOSE);
+    set_constant(L, "IN_OPEN", IN_OPEN);
+    set_constant(L, "IN_MOVED_FROM", IN_MOVED_FROM);
+    set_constant(L, "IN_MOVED_TO", IN_MOVED_TO);
+    set_constant(L, "IN_MOVE", IN_MOVE);
+    set_constant(L, "IN_CREATE", IN_CREATE);
+    set_constant(L, "IN_DELETE", IN_DELETE);
+    set_constant(L, "IN_DELETE_SELF", IN_DELETE_SELF);
+    set_constant(L, "IN_MOVE_SELF", IN_MOVE_SELF);
+    set_constant(L, "IN_ALL_EVENTS", IN_ALL_EVENTS);
+    lua_setfield(L, -2, "events");
     return 1;
 }
