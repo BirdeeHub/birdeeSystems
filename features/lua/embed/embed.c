@@ -8,9 +8,6 @@
 #ifndef __cplusplus
 #include <stdbool.h>
 #endif
-#ifdef _WIN32
-#include <windows.h>
-#endif
 
 // you can import from arg -DEMBEDDED_LUA_H="/somepath"
 // like this:
@@ -19,27 +16,6 @@
 // #define XSTR(x) STR(x)
 // #include XSTR(EMBEDDED_LUA_H)
 
-static bool set_env(lua_State *L, const char *key, const char *val) {
-#ifdef _WIN32
-    return SetEnvironmentVariable(key, val) != 0;
-#else
-    if (!val) return unsetenv(key) == 0;
-    return setenv(key, val, 1) == 0;
-#endif
-}
-static int env__newindex(lua_State *L) {
-    const char *key = luaL_checkstring(L, 2);
-    const char *val = lua_isnil(L, 3) ? NULL : luaL_checkstring(L, 3);
-    if (!set_env(L, key, val))
-        return luaL_error(L, "failed to set/unset env var %s", key);
-    return 0;
-}
-static int env__index(lua_State *L) {
-    const char *val = getenv(luaL_checkstring(L, 2));
-    if (val) lua_pushstring(L, val);
-    else lua_pushnil(L);
-    return 1;
-}
 static size_t lembed_arrlen(lua_State *L, int idx) {
 #if LUA_VERSION_NUM == 501
     return lua_objlen(L, idx);
@@ -300,10 +276,6 @@ static int embed_new(lua_State *L) {
     lua_setfield(L, 1, "add");
 
     if (luaL_newmetatable(L, "C_LUA_EMBEDDER_HELPER")) {
-        lua_pushcfunction(L, env__index);
-        lua_setfield(L, -2, "__index");
-        lua_pushcfunction(L, env__newindex);
-        lua_setfield(L, -2, "__newindex");
         lua_pushcfunction(L, embed_new);
         lua_setfield(L, -2, "__call");
     }
@@ -314,10 +286,6 @@ static int embed_new(lua_State *L) {
 int luaopen_embed(lua_State *L) {
     lua_newuserdata(L, 0);
     if (luaL_newmetatable(L, "C_LUA_EMBEDDER_HELPER")) {
-        lua_pushcfunction(L, env__index);
-        lua_setfield(L, -2, "__index");
-        lua_pushcfunction(L, env__newindex);
-        lua_setfield(L, -2, "__newindex");
         lua_pushcfunction(L, embed_new);
         lua_setfield(L, -2, "__call");
     }
