@@ -18,12 +18,13 @@ struct watcher {
 
 static int l_watcher_wait(lua_State *L) {
     struct watcher *w = luaL_checkudata(L, 1, WATCHER_MT_NAME);
-    const char *filename = luaL_checkstring(L, 2);
-    size_t len = lua_rawlen(L, 3);
+    int hasfilename = lua_isstring(L, 2);
+    const char *filename = hasfilename ? luaL_checkstring(L, 2) : "";
     int mask = 0;
     int parent_mask = w->mask;
 
     if (lua_istable(L, 3)) {
+        size_t len = lua_rawlen(L, 3);
         for (size_t i = 1; i <= len; i++) {
             lua_rawgeti(L, 3, i);
             int m = (int)luaL_checkinteger(L, -1);
@@ -52,10 +53,15 @@ static int l_watcher_wait(lua_State *L) {
 
             if ((event->mask & mask)
                 && event->len > 0
-                && memcmp(event->name, filename, event->len) == 0
             ) {
-                lua_pushinteger(L, event->mask);
-                return 1;
+                if (hasfilename && memcmp(event->name, filename, event->len) == 0) {
+                    lua_pushinteger(L, event->mask);
+                    return 1;
+                } else if (!hasfilename) {
+                    lua_pushinteger(L, event->mask);
+                    lua_pushlstring(L, event->name, strnlen(event->name, event->len));
+                    return 2;
+                }
             }
 
             offset += sizeof(struct inotify_event) + event->len;
