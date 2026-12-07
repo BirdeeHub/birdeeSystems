@@ -64,7 +64,17 @@ local function init(self, ...)
 	repl:loadplugin("autoreturn")
 	if self.pretty_print then
 		_G.repl_inspect = self.inspect or table.deepcopy(require(MP:relpath("inspect", 1)))
-		repl:loadplugin("inspect")
+		repl:loadplugin(function()
+			function override:displayresults(result)
+				for _, v in ipairs(result) do
+					if type((debug.getmetatable(v) or {}).__tostring) == "function" then
+						io.stdout:write(tostring(v) .. "\n")
+					else
+						io.stdout:write((_G.repl_inspect or require('inspect'))(v) .. "\n")
+					end
+				end
+			end
+		end)
 	end
 	print("Lua REPL " .. tostring(repl.VERSION))
 	repl:run()
