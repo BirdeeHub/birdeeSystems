@@ -16,6 +16,12 @@ local userJsonCache = userJsonCacheDir .. "/userJsonCache.json"
 local trigger_file_dir = nixinfo.trigger_file_dir
 local trigger_file_name = nixinfo.trigger_file_name
 
+-- TODO: basically none of this works on sway and any sway compatibility in this script is a farse
+-- We need to read initial workspaces before they are changed, but not forever before, like, right before
+-- We don't want to poll.
+-- But swaymsg unhelpfully gives us the move events THEN the output event,
+-- it doesnt include the old layout in the output event,
+-- and it doesn't let us disable automatic output management and do it ourselves either
 local ipccmd = nixinfo.ipc_cmd or "i3-msg"
 
 function os.mkdir_recursive(path)
@@ -84,10 +90,6 @@ local isBoot = true
 while true do
 	local byMon = {}
 	if not isBoot then
-		-- TODO: I think sway might need you to do this in a different place?
-		-- And we might be able to subscribe to swaymsg to trigger us here instead of relying on an external one with a trigger file?
-		-- But we need to read initial workspaces before they are changed, but not forever before, like, right before
-		-- this script might actually not be able to work for both, or need major changes.
 		io.stdout:write("waiting for trigger file to be written to...\n")
 		io.stdout:flush()
 		if not pcall(watcher.wait, watcher, trigger_file_name) then
