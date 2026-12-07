@@ -13,6 +13,7 @@ in {
     power.enable = true;
     theme.enable = true;
     antivirus.enable = true;
+    portals.enable = true;
     audio.enable = true;
     bluetooth.enable = true;
     boot.enable = true;

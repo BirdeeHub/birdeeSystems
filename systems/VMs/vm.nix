@@ -13,6 +13,7 @@ in {
     theme.enable = true;
     antivirus.enable = true;
     audio.enable = true;
+    portals.enable = true;
     bluetooth.enable = true;
     boot.enable = true;
     boot.type = "grub";
