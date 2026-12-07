@@ -130,7 +130,7 @@ function M.initRepl()
 	M.openLibs()
 	local repl = require(MP:relpath("repl"))
 	repl.inspect = table.deepcopy(inspect)
-	repl.inspect.Options.getmetatable = debug.getmetatable
+	-- repl.inspect.Options.getmetatable = debug.getmetatable
 	repl()
 end
 
