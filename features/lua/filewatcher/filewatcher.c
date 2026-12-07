@@ -1,6 +1,7 @@
 #include <lua.h>
 #include <lauxlib.h>
 
+#include <stddef.h>
 #include <sys/inotify.h>
 #include <unistd.h>
 
@@ -19,7 +20,8 @@ struct watcher {
 static int l_watcher_wait(lua_State *L) {
     struct watcher *w = luaL_checkudata(L, 1, WATCHER_MT_NAME);
     int hasfilename = lua_isstring(L, 2);
-    const char *filename = hasfilename ? luaL_checkstring(L, 2) : "";
+    size_t fname_len;
+    const char *filename = hasfilename ? lua_tolstring(L, 2, &fname_len) : "";
     int mask = 0;
     int parent_mask = w->mask;
 
@@ -54,12 +56,14 @@ static int l_watcher_wait(lua_State *L) {
             if ((event->mask & mask)
                 && event->len > 0
             ) {
-                if (hasfilename && memcmp(event->name, filename, event->len) == 0) {
-                    lua_pushinteger(L, event->mask);
-                    return 1;
+                if (hasfilename) {
+                    if (memcmp(event->name, filename, fname_len) == 0) {
+                        lua_pushinteger(L, event->mask);
+                        return 1;
+                    }
                 } else if (!hasfilename) {
                     lua_pushinteger(L, event->mask);
-                    lua_pushlstring(L, event->name, strnlen(event->name, event->len));
+                    lua_pushlstring(L, event->name, event->len);
                     return 2;
                 }
             }
