@@ -135,11 +135,16 @@ int luaopen_filewatcher(lua_State *L) {
 
     lua_newtable(L);
 
+    // library is a function, but I also wanted to output constants so we use __call
+    // this is only ran 1 time so we don't need a named one for this.
     lua_newtable(L);
     lua_pushcfunction(L, l_watch);
     lua_setfield(L, -2, "__call");
     lua_setmetatable(L, -2);
 
+    // all events from add watch.
+    // IN_MOVE and IN_CLOSE are combined masks from the 2 above them
+    // IN_ALL_EVENTS is obviously a combined mask for all events
     lua_newtable(L);
     set_constant(L, "IN_ACCESS", IN_ACCESS);
     set_constant(L, "IN_MODIFY", IN_MODIFY);
