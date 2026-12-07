@@ -4,7 +4,7 @@ os.lfs = require("lfs")
 local cjson = require("cjson.safe")
 -- local inspect = require "inspect"
 local watch_dir = require("filewatcher")
-local watch_events = { watch_dir.events.IN_CLOSE_WRITE, watch_dir.events.IN_MODIFY }
+local watch_events = { watch_dir.events.IN_CLOSE_WRITE }
 
 -- get config values and cache path
 local nixinfo = require("nixinfo")
