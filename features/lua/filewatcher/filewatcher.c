@@ -53,9 +53,9 @@ static int l_watcher_wait(lua_State *L) {
         while (offset < (size_t)n) {
             struct inotify_event *event = (struct inotify_event *)(buf + offset);
 
-            if ((event->mask & mask) && event->len > 0) {
+            if (event->mask & mask) {
                 if (hasfilename) {
-                    if (memcmp(event->name, filename, fname_len) == 0) {
+                    if (event->len > 0 && memcmp(event->name, filename, fname_len) == 0) {
                         lua_pushinteger(L, event->mask);
                         return 1;
                     }
