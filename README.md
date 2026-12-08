@@ -29,15 +29,15 @@ My configs are output under `legacyPackages.${system}.{nixosConfigurations,homeC
 
 ---
 
-- [display manager:](./features/lightdm/module.nix) lightdm which loads ~/.xsession
-- [window manager:](./features/i3/module.nix) i3 loaded via home manager from .xsession
-- [bars and notifications:](./features/quickshell) made via quickshell
+- [display manager:](./features/system/lightdm/module.nix) lightdm which loads ~/.xsession
+- [window manager:](./features/desktop/i3/module.nix) i3 loaded via home manager from .xsession
+- [bars and notifications:](./features/desktop/quickshell) made via quickshell
 - [text editor:](https://github.com/BirdeeHub/birdeevim) neovim-nightly via my personal configuration of nvim via nix-wrapper-modules.
-- [browser:](./features/firefox) firefox
-- [file manager:](./features/xplr/module.nix) xplr, but dolphin when launched from firefox because im already using the mouse when it pops up from firefox
-- [terminal:](./features/wezterm/module.nix) wezterm
-- [shell:](./features/zsh) zsh with vi mode plugin, themer is [starship](./features/starship/module.nix)
-- [tmux:](./features/tmux/module.nix) with some keybinds and onedark theme
+- [browser:](./features/tools/firefox) firefox
+- [file manager:](./features/tools/xplr/module.nix) xplr, but dolphin when launched from firefox because im already using the mouse when it pops up from firefox
+- [terminal:](./features/tools/wezterm/module.nix) wezterm
+- [shell:](./features/tools/zsh) zsh with vi mode plugin, themer is [starship](./features/tools/starship/module.nix)
+- [tmux:](./features/tools/tmux/module.nix) with some keybinds and onedark theme
 
 ---
 
@@ -54,7 +54,7 @@ Disclaimers aside, maybe you enjoy something in my organic slop pile.
 
 Ever wanted to write derivations with a DAG instead of `____Phase` and write your build commands for your derivation in LUA instead of bash?
 
-[No? Here it is anyway. A lua stdenv.mkDerivation](./features/lua/mkLuaDrv/)
+[No? Here it is anyway. A lua stdenv.mkDerivation](./features/tools/lua/mkLuaDrv/)
 
 Oh, you thought I was joking, but no I didn't cheat, it uses `builtins.derivation,` it has its own lua stdenv with no bash used to build it, and it supports `.overrideAttrs`. Don't use it probably. No I won't write documentation for it any time soon. (Ok, so I did cheat a little bit, because I used the existing lua derivation from nixpkgs, but that COULD be built without bash too, OK?)
 
