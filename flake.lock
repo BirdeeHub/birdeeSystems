@@ -136,11 +136,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797045600,
-        "narHash": "sha256-iQiNc5dP3LDl5pB/KjN0Y+Ct5pmBKTpZuIDWEqbW/QA=",
+        "lastModified": 1797061366,
+        "narHash": "sha256-e//Vv0HlZeVTBSM6z5lXLpKVnW5iDW0xFaEHcpb9Io0=",
         "owner": "BirdeeHub",
         "repo": "birdeevim",
-        "rev": "478e853234dfa017d128a612667325986295c4c2",
+        "rev": "b7c6c62743d70a03485d5fa2c17a583f8b6ae92a",
         "type": "github"
       },
       "original": {
