@@ -136,11 +136,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797061366,
-        "narHash": "sha256-e//Vv0HlZeVTBSM6z5lXLpKVnW5iDW0xFaEHcpb9Io0=",
+        "lastModified": 1797087820,
+        "narHash": "sha256-mZ8RyxH9HRV3WA/bynw4JE90R8IUcJEPfCj0hldNzBU=",
         "owner": "BirdeeHub",
         "repo": "birdeevim",
-        "rev": "b7c6c62743d70a03485d5fa2c17a583f8b6ae92a",
+        "rev": "e9ae99e041ed343d279ae68c7903b5cc7ae50125",
         "type": "github"
       },
       "original": {
@@ -1358,11 +1358,11 @@
     "plugins-lze": {
       "flake": false,
       "locked": {
-        "lastModified": 1794827322,
-        "narHash": "sha256-qzsXHj2UYZgdQ50n5mB8AHOPSPiFoaORO2g080GJ2dE=",
+        "lastModified": 1797087789,
+        "narHash": "sha256-/3eXhL3fSJllAZ6G1DPd9Ls/JkWt7s26T4z9PwpMltU=",
         "owner": "BirdeeHub",
         "repo": "lze",
-        "rev": "718c021653fe02b5605f3d9ee2f45634ccc002a6",
+        "rev": "e3514c607261a5cf289294ae14e6b759b9bfbec5",
         "type": "github"
       },
       "original": {
