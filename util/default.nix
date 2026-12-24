@@ -182,4 +182,17 @@ import ./import.nix
     in
     homeDirectory;
 
+  FC-XDG-XML-includes = includes: /*xml */ ''
+    <?xml version="1.0"?>
+    <!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
+    <fontconfig>
+      <description>Load per-user customization files</description>
+      ${builtins.concatStringsSep "\n  " (
+        map (p: /* xml */ ''
+          <include ignore_missing="yes" prefix="xdg">${p}</include>
+        '') includes
+      )}
+    </fontconfig>
+  '';
+
 }
