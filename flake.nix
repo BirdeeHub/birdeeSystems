@@ -63,8 +63,6 @@
     nix-appimage.url = "github:ralismark/nix-appimage";
     nix-appimage.inputs.nixpkgs.follows = "nixpkgs";
     nix-appimage.inputs.flake-utils.follows = "flake-utils";
-    templ.url = "github:a-h/templ";
-    templ.inputs.nixpkgs.follows = "nixpkgs";
     antifennel = {
       url = "sourcehut:~technomancy/antifennel";
       flake = false;
@@ -101,7 +99,6 @@
     birdeevim.inputs.nixpkgs.follows = "nixpkgs";
     birdeevim.inputs.flake-parts.follows = "flake-parts";
     birdeevim.inputs.flake-utils.follows = "flake-utils";
-    birdeevim.inputs.templ.follows = "templ";
     birdeevim.inputs.nix-appimage.follows = "nix-appimage";
 
     somewm.url = "github:trip-zip/somewm";
