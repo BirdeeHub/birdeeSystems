@@ -61,11 +61,10 @@ in {
       fonts.fontconfig.enable = true;
 
       home.pointerCursor.package = pkgs.phinger-cursors;
-      home.pointerCursor.name = "phinger-cursors";
+      home.pointerCursor.name = "phinger-cursors-dark";
       home.pointerCursor.enable = true;
       home.pointerCursor.gtk.enable = true;
       home.pointerCursor.x11.enable = true;
-      home.pointerCursor.x11.defaultCursor = "phinger-cursors";
       home.pointerCursor.dotIcons.enable = true;
 
       gtk.theme.package = pkgs.adw-gtk3;
