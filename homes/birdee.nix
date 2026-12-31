@@ -47,6 +47,7 @@ in {
       MISC = "${config.home.homeDirectory}/Misc";
     };
   };
+  xdg.mimeApps.enable = true;
   xdg.mimeApps.defaultApplications = {
     "inode/directory" = [ "xplr.desktop" ];
     "application/pdf" = [ "firefox.desktop" "draw.desktop" "gimp.desktop" ];
