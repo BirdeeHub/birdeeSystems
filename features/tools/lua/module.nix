@@ -20,7 +20,7 @@
       data = inputs.shelly.overlays.default;
       order = [ "data" "lua" ];
       lua = lself: lprev: {
-        mkLuaDrv = lself.callPackage ./mkLuaDrv { inherit (util.wlib) makeCustomizable; };
+        mkLuaDrv = lself.callPackage ./mkLuaDrv { inherit (util) wlib; };
         runLuaCommand = name: args: text: lself.mkLuaDrv (
           final: {
             inherit name;
